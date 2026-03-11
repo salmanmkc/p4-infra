@@ -171,7 +171,7 @@ StatusOr<std::string> GetTableActionMessage(const IrTableDefinition& table) {
                      P4NameToProtobufMessageName(name, kP4Action));
     ASSIGN_OR_RETURN(const std::string action_field_name,
                      P4NameToProtobufFieldName(name, kP4Action));
-    if (action.action().is_unsupported()) {
+    if (action.is_unsupported() || action.action().is_unsupported()) {
       absl::StrAppend(&result, "    ", GetUnsupportedWarning("action"));
     }
     absl::StrAppend(&result, "    ", action_message_name, " ",
